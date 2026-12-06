@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var returning = nav && nav.type === 'back_forward';
+        // Coming back (back/forward) should look exactly as the reader left it.
+        addEventListener('pagereveal', function (event) {
+          var activation = window.navigation && navigation.activation;
+          var traverse = activation ? activation.navigationType === 'traverse' : returning;
+          if (event.viewTransition && traverse) {
+            event.viewTransition.ready.catch(function () {});
+            event.viewTransition.skipTransition();
+          }
+        });
+      })();
+    </script>
+    <title>MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现 | Jiachen Yu</title>
+        <meta name="description" content="MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现" />
+    <meta property="og:title" content="MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现 | Jiachen Yu" />
+    <meta property="og:description" content="MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yujiachen.com/minimax-code-advisor-mode/zh/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.yujiachen.com/minimax-code-advisor-mode/zh/" />
+    <link rel="alternate" type="text/markdown" href="https://www.yujiachen.com/posts/minimax-code-advisor-mode/post.md" />
+    <link rel="alternate" hreflang="en" href="https://www.yujiachen.com/minimax-code-advisor-mode/" />
+<link rel="alternate" hreflang="zh" href="https://www.yujiachen.com/minimax-code-advisor-mode/zh/" /> <link rel="alternate" type="application/rss+xml" title="RSS" href="https://www.yujiachen.com/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="RSS (ZH)" href="https://www.yujiachen.com/rss-zh.xml" /> <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" /> <link rel="preload" href="/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+ 
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts.css" />
+<link rel="modulepreload" href="/app/age.js" />
+<link rel="modulepreload" href="/app/ask-ai-entry.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-actions.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-config.js" />
+<link rel="modulepreload" href="/app/ask-ai-page.js" />
+<link rel="modulepreload" href="/app/ask-ai-prompt.js" />
+<link rel="modulepreload" href="/app/citation-format.js" />
+<link rel="modulepreload" href="/app/citation.js" />
+<link rel="modulepreload" href="/app/comments.js" />
+<link rel="modulepreload" href="/app/filters.js" />
+<link rel="modulepreload" href="/app/frame.js" />
+<link rel="modulepreload" href="/app/image-preview-modal.js" />
+<link rel="modulepreload" href="/app/image-preview.js" />
+<link rel="modulepreload" href="/app/ink-bleed.js" />
+<link rel="modulepreload" href="/app/ink-well.js" />
+<link rel="modulepreload" href="/app/keys.js" />
+<link rel="modulepreload" href="/app/language.js" />
+<link rel="modulepreload" href="/app/nav-mobile.js" />
+<link rel="modulepreload" href="/app/reading.js" />
+<link rel="modulepreload" href="/app/search.js" />
+<link rel="modulepreload" href="/app/state.js" />
+<link rel="modulepreload" href="/app/status-bar.js" />
+<link rel="modulepreload" href="/app/theme.js" />
+<link rel="modulepreload" href="/app/toc.js" />
+  </head>
+  <body data-page="post"  class="aged" style="--age: 0.001; --paper-age: 0.001">
+    <div id="root">
+      
+<header class="navbar" data-navbar>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/blog/zh/" class="brand">Jiachen Yu</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link-button" href="/blog/zh/" data-nav="blog">Blog</a>
+        <a class="nav-link-button" href="/about/zh/" data-nav="about">About</a>
+      </nav>
+    </div>
+    <div class="controls">
+      <div class="action-controls">
+        <button class="search-trigger" type="button" data-search-trigger aria-label="Search" aria-haspopup="dialog">
+          <svg class="search-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="search-trigger-key" data-search-key>⌘K</kbd>
+        </button>
+        <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+          <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+        </div>
+        <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+          <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+            <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+          </button>
+        </div>
+        <a class="ask-ai-entry" href="/ask-ai/" data-ask-ai-entry aria-label="Open Ask AI">
+          <span class="ask-ai-entry-label">Ask AI</span>
+        </a>
+      </div>
+      <button class="nav-mobile-toggle" type="button" data-nav-mobile-toggle aria-expanded="false" aria-controls="nav-mobile-sheet" aria-label="Open menu">
+        <span class="nav-mobile-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="nav-mobile-sheet" id="nav-mobile-sheet" data-nav-mobile-sheet hidden>
+  <a class="nav-mobile-link" href="/blog/zh/" data-nav-mobile="blog">Blog</a>
+  <a class="nav-mobile-link" href="/about/zh/" data-nav-mobile="about">About</a>
+  <a class="nav-mobile-link" href="/ask-ai/" data-nav-mobile="ask-ai">Ask AI</a>
+  <div class="nav-mobile-utilities">
+    <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+      <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+    </div>
+    <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+      <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+        <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+      <main class="page-shell article-page">
+        <div class="article-layout has-toc page-shell-content">
+          
+    <aside class="article-toc sidebar-panel" data-toc>
+      <button class="toc-toggle sidebar-toggle" type="button" data-toc-toggle aria-expanded="false">
+        <span class="toc-toggle-label">目录</span>
+        <span class="toc-toggle-icon" aria-hidden="true">⌄</span>
+      </button>
+      <div class="toc-panel sidebar-panel-content" data-toc-panel>
+        <div class="toc-title sidebar-title">目录</div>
+        <ol class="toc-list sidebar-list">
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#背景与评测">背景与评测</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#及早纠正偏差-避免主模型无效开销">及早纠正偏差，避免主模型无效开销</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#按需咨询与定期审阅">按需咨询与定期审阅</a></li>
+      <li class="toc-item sidebar-item toc-level-3"><a class="sidebar-link" href="#按需咨询-主模型在四个关键路口主动问诊">按需咨询：主模型在四个关键路口主动问诊</a></li>
+      <li class="toc-item sidebar-item toc-level-3"><a class="sidebar-link" href="#定期审阅-运行时巡检">定期审阅：运行时巡检</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#如何开启顾问模式">如何开启顾问模式</a></li>
+        </ol>
+      </div>
+    </aside>
+  
+          <div class="article-content">
+            
+
+<div class="article-text-content">
+  <h1 class="article-hero">MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现</h1>
+  <dl class="frontmatter">
+    <div><dt>date</dt><dd><time datetime="2026-12-05">2026-12-05</time></dd></div>
+    <div><dt>tags</dt><dd>#tech</dd></div>
+    <div><dt>length</dt><dd>3,386 字 · 8 分钟</dd></div>
+    <div><dt>lang</dt><dd><a href="/minimax-code-advisor-mode/" hreflang="en">en</a> · <span aria-current="true">zh</span></dd></div>
+  </dl>
+  <div class="article-body"><blockquote>
+<p>原文链接：<a href="https://db59tg8da7gpi.space.mcode.cn/">MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现</a></p>
+</blockquote>
+<h2 id="背景与评测">背景与评测</h2>
+<p>使用 Coding Agent 处理上百步的真实工程任务时，选择模型往往很难兼顾成本与质量。全程使用旗舰模型 <code>M4</code>，复杂推理和边界把控最稳，但读文件、搜代码、跑测试这些常规操作也按旗舰模型用量消耗额度。全程改用轻量模型 <code>M3.1-Flash</code>，日常执行又快又省，可一旦早期理解偏了用户意图或中途走入死路，模型自己很难察觉，常常空转几百步无功而返。</p>
+<p>MiniMax Code 的<strong>顾问模式（Advisor Mode）把日常执行与关键把关交由两个模型分工完成</strong>：主模型 <code>M3.1-Flash</code> 全程持有工具推进任务，顾问模型 <code>M4</code> 不挂载任何执行工具，只在关键节点只读审阅当前对话并给出纠偏建议。</p>
+<p>先看一段直观的生成效果对比，主模型 <code>M3.1-Flash</code> 在顾问模型 <code>M4</code> 的几次简短建议下，只花极少额外用量就做出了逼近 <code>M4</code> 单跑的画面细节：</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_1.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_1.jpg" alt="生成效果对比视频首帧：上为 M3.1-Flash 单跑，中为 M3.1-Flash + M4 顾问，下为 M4 单跑" class="article-image" width="1080" height="1536" loading="lazy" />
+</picture>
+</p>
+<p><em>生成效果对比（视频首帧）。<a href="https://db59tg8da7gpi.space.mcode.cn/goldengate_compare_v1_1080x1536.mp4">观看对比视频</a></em></p>
+<p>要看清这套分工在复杂任务上的真实作用，首先需要一组能拉开两代模型差距的测试题。</p>
+<p>问题在于，M3.1-Flash 在常规英文编程和主流公开基准上的得分已经很高，直接跑常规英文题，很难观察到明显的偏航与纠偏过程。以 BrowseComp 为例：在未翻译的 211 道英文原版抽样题上，M3.1-Flash 单跑已达 74.4%，开启顾问模式后升至 85.0%；正式版 M4 在完整英文 BrowseComp 榜单上更是接近 88%。题目本身不够难时，两代模型的表现差距不大，分工的价值也就体现不出来。</p>
+<p>为此，我们专门构造了一组高难度压力测试：从 BrowseComp 抽取 96 道多跳检索题，将题面翻译成斯瓦希里语、约鲁巴语、阿姆哈拉语、缅甸语等 6 种低资源语言，人为放大题面理解与长程规划的难度。下表展示了研发阶段、同一模型快照与同一软件构建下的三组对照结果：</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>M3.1-Flash 单跑</th>
+<th>顾问模式（M3.1-Flash + M4）</th>
+<th>M4 单跑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任务成功率</td>
+<td>33.3%</td>
+<td>49.5%</td>
+<td>53.1%</td>
+</tr>
+<tr>
+<td>成功题数</td>
+<td>32/96</td>
+<td>47/95</td>
+<td>51/96</td>
+</tr>
+<tr>
+<td>M4 每题平均调用</td>
+<td>—</td>
+<td>3.6 次</td>
+<td>160 次</td>
+</tr>
+<tr>
+<td>M4 每题输出 Token</td>
+<td>—</td>
+<td>8,614</td>
+<td>19.6 万</td>
+</tr>
+<tr>
+<td>单题均摊成本</td>
+<td>$1.12</td>
+<td>$1.29</td>
+<td>$1.78</td>
+</tr>
+<tr>
+<td>每成功完成一题的成本</td>
+<td>$3.36</td>
+<td><strong>$2.61</strong></td>
+<td>$3.34</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>成功率追平旗舰</strong>：<code>M3.1-Flash</code> 单跑成功率为 <strong>33.3%</strong>（32/96），开启顾问模式后跃升至 <strong>49.5%</strong>（47/95），追回了与 <code>M4</code> 单跑（<strong>53.1%</strong>，51/96）之间 <strong>79%</strong> 的差距，两组表现的差异已处于统计噪声范围内（<code>p = 0.672</code>）。</li>
+<li><strong>旗舰模型输出减少 95% 以上</strong>：<code>M4</code> 单跑每题平均调用 <strong>160 次</strong>、生成 <strong>19.6 万</strong> 输出 Token；顾问模式下 <code>M4</code> 每题仅介入 <strong>3.6 次</strong>、输出 <strong>8,614</strong> Token，旗舰输出量减少 <strong>95.6%</strong>。</li>
+<li><strong>单次成功成本最低</strong>：按开放平台公开 API 定价核算（每百万 Token 输入 / 输出 / 缓存读取：<code>M4</code> 为 <code>$0.80 / $3.10 / $0.05</code>，<code>M3.1-Flash</code> 为 <code>$0.15 / $0.60 / $0.015</code>），开启顾问模式后单题均摊成本仅比 <code>M3.1-Flash</code> 单跑增加 <strong>15%</strong>（<code>$1.12</code> 到 <code>$1.29</code>），比 <code>M4</code> 单跑（<code>$1.78</code>）低 <strong>27%</strong>；折算到<strong>每成功完成一题的平均成本降至 $2.61</strong>，比两端单跑（<code>$3.36</code> 与 <code>$3.34</code>）均低 <strong>22%</strong>。</li>
+</ul>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_2.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_2.png" alt="图 1：96 道低资源 BrowseComp 题上的任务成本与成功率对比" class="article-image" width="1080" height="727" loading="lazy" />
+</picture>
+</p>
+<p><em>图 1：96 道低资源 BrowseComp 题上的任务成本与成功率对比（按公开 API 定价精算）</em></p>
+<p>换用正式发布的 M4 与 MiniMax Code 0.8.2 后，代码修复与检索两组实验呈现出一致的规律。</p>
+<p><strong>代码修复</strong>：在 27 道基于公开基准 DeepSWE 构造的多语言仓库级修复题上，M3.1-Flash 单跑通过率为 44.4%（12/27）；开启定期审阅后升至 59.3%（16/27），追回了与正式版 M4 单跑（70.4%，19/27）之间 57% 的差距。</p>
+<p><strong>小语种检索</strong>：在上述 96 道压力测试题上，正式版 M4 单跑的完赛通过率已从早期快照的 53.1% 跃升至 75.6%（单题成本 $1.36）。而 M3.1-Flash 开启按需咨询后，仅用 4.9% 的旗舰输出量就提升了 11.2 个百分点，单题成本 $0.65，单次成功成本 $1.59，在三组配置中最低。</p>
+<p>这两组结果共同说明：顾问模式让中档模型在复杂任务上逼近旗舰水平，且成本控制得更好。接下来，本文将结合实验轨迹拆解顾问模式的协作原理与其适用的边界。M4 与 MiniMax Code 在各标准公开基准上的完整评测成绩与系统消融数据，详见后续发布的《MiniMax Code 技术报告》。</p>
+<h2 id="及早纠正偏差-避免主模型无效开销">及早纠正偏差，避免主模型无效开销</h2>
+<p>复盘主模型 <code>M3.1-Flash</code> 的失败轨迹可以发现，绝大多数做错的长任务里，正确线索其实早已被搜索或读文件工具读入对话上下文，只是主模型困在错误方向上反复试错。多支付几次顾问模型的审阅开销，换来的是省去主模型后续上百轮重复读取历史上下文的消耗。</p>
+<p>以一道多跳检索题为例。题目要求结合州长结婚年份、首府建筑高度与人口增速，找出美国某州的州鸟。</p>
+<ul>
+<li><strong>M3.1-Flash 单跑</strong>：未开启顾问模式时，主模型在第 6 步下载了美国人口普查表，看到爱达荷州三年增速为 6.83%，与小语种题面中的 2.1% 对不上，便草率排除了美国各州。此后它在网页限流与数据库查询中反复受阻，空转 298 步，重复读取 5,531 万缓存 Token，花费 $1.17 后给出了错误答案“西孟加拉邦”。</li>
+<li><strong>M3.1-Flash + M4 顾问</strong>：开启顾问模式后，顾问模型 M4 两次介入——第 10 步，提示先核实邻州数据与建筑年份，不要急于否定已有方向；第 20 步，当场叫停主模型围绕 2.1% 打转的脚本循环，引导它改查州长协会档案与单年公报。主模型随即调整路线，在第 27 步准确答出爱达荷州州鸟“山蓝鸲”。单题总花费 $0.26，比单跑节省 77%。</li>
+</ul>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_3.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_3.png" alt="图 2：单题开启顾问模式前后的步数、缓存读取与真实 API 花费对比" class="article-image" width="1080" height="703" loading="lazy" />
+</picture>
+</p>
+<p><em>图 2：单题开启顾问模式前后的步数、缓存读取与真实 API 花费对比</em></p>
+<p>从整批复测结果来看，顾问模式主要通过三类方式挽回任务：</p>
+<ol>
+<li>纠正早期的字面约束误读，在主模型刚走偏时就拉回正轨</li>
+<li>利用上下文中已有的数据排除错误假设，让被忽略的线索重新发挥作用</li>
+<li>在交付前审出代码里的局部边界漏洞</li>
+</ol>
+<p>两组数据印证了这一点：在 27 道多语言代码修复题上，通过率从 44.4% 提升至 59.3%；在检索集上，主模型平均步数从 253 步降至 146 步。</p>
+<p>当然，只读审阅的职责划分也决定了它的适用边界。把配对轨迹按任务长度与线索密度拆开后，收益分布非常清晰：</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_4.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_4.png" alt="图 3：按无顾问执行步数分层与按题面线索密度分层的收益分布" class="article-image" width="1080" height="520" loading="lazy" />
+</picture>
+</p>
+<p><em>图 3：按无顾问执行步数分层与按题面线索密度分层的收益分布</em></p>
+<p><strong>哪些任务最值得开启顾问模式？</strong></p>
+<ul>
+<li><strong>高收益区</strong>：需求约束繁多、跨文件修改或长链路排障任务。在无顾问需跑 <strong>280 步以上</strong>的长难卡壳题上，开启后成功率从 <strong>15.8% 跃升至 47.4%</strong>（翻了 3 倍）；含 <strong>5 至 6 条线索</strong>的多跳核验题净增幅达到峰值 <strong>+27.8 个百分点</strong>。</li>
+<li><strong>低收益与边界区</strong>：两三分钟就能顺手改完的短任务（少于 120 步的题目仅从 <code>54.5%</code> 微升至 <code>59.1%</code>）；超过 7 条生僻线索、主模型连候选材料都搜不回来的极端冷门检索（顾问模型没有搜索工具，上下文里没有素材就无法凭空推断）；以及超出主模型底层编码落地能力的超大规模重写。</li>
+</ul>
+<h2 id="按需咨询与定期审阅">按需咨询与定期审阅</h2>
+<p>常见的多模型方案往往让强模型充当中心调度器，负责拆解子任务、派发多会话并反复同步状态，既增加通信复杂度，强模型自己也要高频在线消耗大量配额。顾问模式保持单一主循环不变，顾问模型只读一次当前对话快照、返回一段短建议就立即释放，不占用主模型的上下文窗口。围绕“什么时候请顾问模型介入”，MiniMax Code 提供了两种实现方式。</p>
+<h3 id="按需咨询-主模型在四个关键路口主动问诊">按需咨询：主模型在四个关键路口主动问诊</h3>
+<p>默认的<strong>按需咨询</strong>向主模型暴露一个无参数的 <code>advisor()</code> 工具，并通过系统提示词约定四类触发时机：</p>
+<ol>
+<li>完成前期摸底，准备正式动手前</li>
+<li>排障反复受阻时</li>
+<li>准备放弃当前方案，切换路线前</li>
+<li>认为任务完成，准备交付前</li>
+</ol>
+<p>若产物为网页或图表等视觉界面，要求先查看最新渲染截图再发起咨询。</p>
+<p>实测轨迹中超过九成任务会触发 2 到 4 次咨询，调用自然集中在任务前 10% 的方案确立期与最后 10% 的交付验收期。顾问模型的单次回复控制在 300 词以内，按固定结构给出原始需求核对清单、具体检查命令与前序建议落实情况；当外部网页或文件内容里混有可疑提示词注入指令时，顾问模型也会主动标记提醒：</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_5.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_5.png" alt="图 4a：按需咨询架构与调用分布" class="article-image" width="1080" height="1252" loading="lazy" />
+</picture>
+</p>
+<p><em>图 4a：按需咨询架构与调用分布</em></p>
+<h3 id="定期审阅-运行时巡检">定期审阅：运行时巡检</h3>
+<p>按需咨询依赖主模型自行判断时机，面对部分隐蔽陷阱时，主模型可能因“过度自信”一路错到底却不求助。为此我们提供了由运行时驱动的<strong>定期审阅</strong>：对主模型隐藏 <code>advisor()</code> 工具，主模型每走满 <code>N</code> 步（默认 <code>10</code> 步，单轮并行调用多个工具只算一步）以及最终回复前，系统自动把当前对话送交顾问模型审阅。</p>
+<p>要把定期审阅打磨到既提分又不烧钱，落地时解决了两个关键工程问题：</p>
+<ol>
+<li><strong>独立的途中巡检提示词与默认静默</strong>：初版实现曾直接复用按需咨询的验收型提示词，要求所有需求都完成才返回无异议标记 <code>NO_CONCERNS</code>。但途中审阅发生在任务半途，未做完属于常态，结果 1,651 次审阅里仅有 3 次触发静默，甚至偶发把只验证了一半的中间候选标为“已满足”，诱导主模型提前交卷。换成专门的途中巡检提示词后，方向正常时顾问模型直接返回 <code>NO_CONCERNS</code>（界面仅显示一行「没有发现问题」，中位耗时 16 秒），检索题与代码题上的静默比例分别升至 <strong>23%</strong> 与 <strong>59%</strong>，同批 96 道检索题通过数也从 30 道提升至 <strong>43 道</strong>（<code>p = 0.024</code>），按公开 API 定价核算每成功完成一题的成本降至 <strong>$2.02</strong>。</li>
+<li><strong>用 <code>10</code> 步间隔吃满前缀缓存</strong>：直觉上看，每 10 步审一次比每 30 步审一次贵三倍。实际上，10 个执行步通常在 5 分钟内跑完，刚好落在模型服务的前缀缓存有效期内，实测缓存命中率高达 <strong>80% 至 91%</strong>，只有新增的 10 步按全价计费。全量统计下来，每题审阅 10.2 次累计产生的未缓存输入（<code>169k</code>），与按需咨询调用 2 次（<code>159k</code>）或每 30 步审 3.5 次（<code>163k</code>，超时掉出缓存）基本持平，却换来了前 10 步就能拦住偏航的时效。</li>
+</ol>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_6.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_6.png" alt="图 4b：定期审阅架构与前缀缓存局部性" class="article-image" width="1080" height="1252" loading="lazy" />
+</picture>
+</p>
+<p><em>图 4b：定期审阅架构与前缀缓存局部性</em></p>
+<h2 id="如何开启顾问模式">如何开启顾问模式</h2>
+<p><strong>推荐搭配</strong>：主模型选 <code>M3.1-Flash</code>，顾问模型选 <code>M4</code>。日常交互式编码使用默认的<strong>按需咨询</strong>即可，打扰最少；跑复杂跨文件重构、疑难排障或无人值守长任务时，切到<strong>定期审阅</strong>（审阅间隔保持默认 <code>10</code> 步）更稳妥。</p>
+<ul>
+<li><strong>MiniMax Code 桌面端</strong>：打开 <code>设置 → 通用 → 提问设置</code>，开启<strong>顾问</strong>开关，在<strong>顾问介入方式</strong>中选择「主模型按需调用」（对应本文的按需咨询）或「定期审阅」（默认审阅间隔 10 步）；随后点击聊天输入框左下角的模型菜单，在底部的<strong>顾问</strong>一行选择 <code>M4</code> 及推理强度即可生效。</li>
+</ul>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/zh/image_7.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/zh/image_7.png" alt="MiniMax Code 桌面端设置界面：顾问开关与顾问介入方式" class="article-image" width="1080" height="674" loading="lazy" />
+</picture>
+</p>
+<ul>
+<li><strong>命令行（CLI / TUI）</strong>：在交互式终端输入 <code>/advisor</code> 即可选择顾问模型并保存为新会话默认值；单次启动或脚本执行可直接传入 <code>--advisor</code> 参数（定期审阅可在 <code>~/.minimax/config.yaml</code> 中配置 <code>advisor.mode: proactive</code> 与 <code>advisor.reviewEverySteps: 10</code>）：</li>
+</ul>
+<pre class="hljs"><code><span class="hljs-comment"># 启动会话并指定主模型与顾问模型</span>
+mcode --model minimax/MiniMax-M3.1-Flash --advisor minimax/MiniMax-M4
+</code></pre>
+</div>
+</div>
+ 
+<nav class="post-nav" aria-label="更多文章">
+  <a class="post-nav-link post-nav-older" href="/buddhism-wuming/zh/">
+    <span class="post-nav-meta"><span class="post-nav-dir">较早 →</span><time datetime="2026-04-24">2026-04-24</time></span>
+    <span class="post-nav-title">佛法与「无明」</span>
+  </a>
+</nav>
+            <section class="citation-section" data-citation-section></section>
+            <section class="comment-section" data-comment-section></section>
+          </div>
+        </div>
+      </main>
+      
+<footer class="site-footer">
+  <div class="footer-paper has-curls">
+    <p class="footer-name" aria-hidden="true"><span>J</span><span>i</span><span>a</span><span>c</span><span>h</span><span>e</span><span>n</span> <span>Y</span><span>u</span></p>
+    <a class="page-curl page-curl-older" href="/buddhism-wuming/zh/" style="--next-age: 0.078" aria-label="较早: 佛法与「无明」">
+      <span class="page-curl-under"><i>较早 →</i><b>佛法与「无明」</b><small>2026</small></span>
+      <span class="page-curl-flap"></span>
+    </a>
+  </div>
+  <div class="ink-well" data-ink-well>
+    <svg class="ink-well-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><filter id="ink-well-soft"><feGaussianBlur stdDeviation="0.9" /></filter><path filter="url(#ink-well-soft)" d="M0,31 C40,29 70,34 118,32 C170,30 196,24 246,25 C300,26 318,35 372,34 C420,33 452,27 506,26 C566,25 590,18 648,20 C700,22 728,31 786,33 C838,35 874,29 930,27 C986,25 1010,33 1068,32 C1124,31 1150,22 1208,21 C1262,20 1296,28 1348,27 C1390,26 1414,23 1440,24 L1440,80 L0,80 Z" /></svg>
+    <canvas class="ink-well-water" aria-hidden="true"></canvas>
+    <div class="ink-well-inner">
+      <p class="ink-well-invite">写博客，是为了遇见新朋友。</p>
+      <ul class="about-social-list ink-well-links">
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="mailto:yu.jiachen@outlook.com" aria-label="Email"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></span><span class="about-social-link-text sidebar-link-text">Email</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://github.com/yujiachen-y" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></span><span class="about-social-link-text sidebar-link-text">GitHub</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://www.xiaohongshu.com/user/profile/68f9ad5a000000003702ac7c" aria-label="xiaohongshu" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6z" /></svg></span><span class="about-social-link-text sidebar-link-text">xiaohongshu</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="/rss.xml" aria-label="RSS" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" /></svg></span><span class="about-social-link-text sidebar-link-text">RSS</span></a></li>
+      </ul>
+      <p class="ink-well-colophon">
+        <span>32 篇 · 10.1 万字 · 2018–2026</span>
+        <span>用 Obsidian 写成，由 <a href="https://github.com/yujiachen-y/gen-blog">gen-blog</a> 排印</span>
+        <span>© 2026 Jiachen Yu</span>
+      </p>
+    </div>
+  </div>
+</footer>
+    </div>
+
+    <script id="page-data" type="application/json">
+      {
+  "pageType": "post",
+  "lang": "zh",
+  "wordCount": 3386,
+  "langSwitchUrl": "/minimax-code-advisor-mode/",
+  "langSwitcherMode": "toggle",
+  "markdownUrl": "/posts/minimax-code-advisor-mode/post.md",
+  "labels": {
+    "navAbout": "About",
+    "navBlog": "Blog",
+    "filterAll": "All"
+  },
+  "comments": {
+    "appId": "e224d3ce-6f5a-4777-bb80-b7bbf2e78d83",
+    "pageId": "minimax-code-advisor-mode",
+    "pageUrl": "https://www.yujiachen.com/minimax-code-advisor-mode/zh/",
+    "pageTitle": "MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现"
+  },
+  "searchPlaceholder": {
+    "en": "Search titles and text, e.g. OpenAI, consensus",
+    "zh": "搜标题或正文，比如 OpenAI、事务、无明"
+  }
+}
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

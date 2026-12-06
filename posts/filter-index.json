@@ -1,5 +1,20 @@
 [
   {
+    "translationKey": "minimax-code-advisor-mode",
+    "lang": "en",
+    "title": "Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost",
+    "date": "2026-12-05",
+    "shortDate": "12-05",
+    "year": "2026",
+    "categories": [
+      "Tech"
+    ],
+    "categoryColorIndex": 1,
+    "wordCount": 2226,
+    "coverImage": null,
+    "url": "/minimax-code-advisor-mode/"
+  },
+  {
     "translationKey": "buddhism-wuming",
     "lang": "en",
     "title": "Buddhism and Avidyā",
@@ -223,6 +238,21 @@
     "wordCount": 488,
     "coverImage": null,
     "url": "/ring-allreduce/"
+  },
+  {
+    "translationKey": "minimax-code-advisor-mode",
+    "lang": "zh",
+    "title": "MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现",
+    "date": "2026-12-05",
+    "shortDate": "12-05",
+    "year": "2026",
+    "categories": [
+      "Tech"
+    ],
+    "categoryColorIndex": 1,
+    "wordCount": 3386,
+    "coverImage": null,
+    "url": "/minimax-code-advisor-mode/zh/"
   },
   {
     "translationKey": "buddhism-wuming",

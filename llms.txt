@@ -12,6 +12,7 @@ Filter tabs:
 - zh: All, Essays, Tech, Yearbook (page: https://www.yujiachen.com/blog/zh/)
 
 Pages:
+- Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost [en] (minimax-code-advisor-mode) | html: https://www.yujiachen.com/minimax-code-advisor-mode/ | markdown: https://www.yujiachen.com/posts/minimax-code-advisor-mode/post.md
 - 佛法与「无明」 [zh] (buddhism-wuming) | html: https://www.yujiachen.com/buddhism-wuming/zh/ | markdown: https://www.yujiachen.com/posts/buddhism-wuming/post.md
 - Thoughts on the Video Quality Evaluation [en] (thoughts-on-the-video-quality-evaluation) | html: https://www.yujiachen.com/thoughts-on-the-video-quality-evaluation/ | markdown: https://www.yujiachen.com/posts/thoughts-on-the-video-quality-evaluation/post.md
 - About [en] (about) | html: https://www.yujiachen.com/about/ | markdown: https://www.yujiachen.com/posts/about/post.md

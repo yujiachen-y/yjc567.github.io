@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var returning = nav && nav.type === 'back_forward';
+        // Coming back (back/forward) should look exactly as the reader left it.
+        addEventListener('pagereveal', function (event) {
+          var activation = window.navigation && navigation.activation;
+          var traverse = activation ? activation.navigationType === 'traverse' : returning;
+          if (event.viewTransition && traverse) {
+            event.viewTransition.ready.catch(function () {});
+            event.viewTransition.skipTransition();
+          }
+        });
+      })();
+    </script>
+    <title>Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost | Jiachen Yu</title>
+        <meta name="description" content="Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost" />
+    <meta property="og:title" content="Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost | Jiachen Yu" />
+    <meta property="og:description" content="Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yujiachen.com/minimax-code-advisor-mode/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.yujiachen.com/minimax-code-advisor-mode/" />
+    <link rel="alternate" type="text/markdown" href="https://www.yujiachen.com/posts/minimax-code-advisor-mode/post.md" />
+    <link rel="alternate" hreflang="en" href="https://www.yujiachen.com/minimax-code-advisor-mode/" />
+<link rel="alternate" hreflang="zh" href="https://www.yujiachen.com/minimax-code-advisor-mode/zh/" /> <link rel="alternate" type="application/rss+xml" title="RSS" href="https://www.yujiachen.com/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="RSS (EN)" href="https://www.yujiachen.com/rss-en.xml" /> <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" /> <link rel="preload" href="/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+ 
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts.css" />
+<link rel="modulepreload" href="/app/age.js" />
+<link rel="modulepreload" href="/app/ask-ai-entry.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-actions.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-config.js" />
+<link rel="modulepreload" href="/app/ask-ai-page.js" />
+<link rel="modulepreload" href="/app/ask-ai-prompt.js" />
+<link rel="modulepreload" href="/app/citation-format.js" />
+<link rel="modulepreload" href="/app/citation.js" />
+<link rel="modulepreload" href="/app/comments.js" />
+<link rel="modulepreload" href="/app/filters.js" />
+<link rel="modulepreload" href="/app/frame.js" />
+<link rel="modulepreload" href="/app/image-preview-modal.js" />
+<link rel="modulepreload" href="/app/image-preview.js" />
+<link rel="modulepreload" href="/app/ink-bleed.js" />
+<link rel="modulepreload" href="/app/ink-well.js" />
+<link rel="modulepreload" href="/app/keys.js" />
+<link rel="modulepreload" href="/app/language.js" />
+<link rel="modulepreload" href="/app/nav-mobile.js" />
+<link rel="modulepreload" href="/app/reading.js" />
+<link rel="modulepreload" href="/app/search.js" />
+<link rel="modulepreload" href="/app/state.js" />
+<link rel="modulepreload" href="/app/status-bar.js" />
+<link rel="modulepreload" href="/app/theme.js" />
+<link rel="modulepreload" href="/app/toc.js" />
+  </head>
+  <body data-page="post"  class="aged" style="--age: 0.001; --paper-age: 0.001">
+    <div id="root">
+      
+<header class="navbar" data-navbar>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/blog/" class="brand">Jiachen Yu</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link-button" href="/blog/" data-nav="blog">Blog</a>
+        <a class="nav-link-button" href="/about/" data-nav="about">About</a>
+      </nav>
+    </div>
+    <div class="controls">
+      <div class="action-controls">
+        <button class="search-trigger" type="button" data-search-trigger aria-label="Search" aria-haspopup="dialog">
+          <svg class="search-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="search-trigger-key" data-search-key>⌘K</kbd>
+        </button>
+        <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+          <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+        </div>
+        <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+          <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+            <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+          </button>
+        </div>
+        <a class="ask-ai-entry" href="/ask-ai/" data-ask-ai-entry aria-label="Open Ask AI">
+          <span class="ask-ai-entry-label">Ask AI</span>
+        </a>
+      </div>
+      <button class="nav-mobile-toggle" type="button" data-nav-mobile-toggle aria-expanded="false" aria-controls="nav-mobile-sheet" aria-label="Open menu">
+        <span class="nav-mobile-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="nav-mobile-sheet" id="nav-mobile-sheet" data-nav-mobile-sheet hidden>
+  <a class="nav-mobile-link" href="/blog/" data-nav-mobile="blog">Blog</a>
+  <a class="nav-mobile-link" href="/about/" data-nav-mobile="about">About</a>
+  <a class="nav-mobile-link" href="/ask-ai/" data-nav-mobile="ask-ai">Ask AI</a>
+  <div class="nav-mobile-utilities">
+    <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+      <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+    </div>
+    <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+      <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+        <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+      <main class="page-shell article-page">
+        <div class="article-layout has-toc page-shell-content">
+          
+    <aside class="article-toc sidebar-panel" data-toc>
+      <button class="toc-toggle sidebar-toggle" type="button" data-toc-toggle aria-expanded="false">
+        <span class="toc-toggle-label">Contents</span>
+        <span class="toc-toggle-icon" aria-hidden="true">⌄</span>
+      </button>
+      <div class="toc-panel sidebar-panel-content" data-toc-panel>
+        <div class="toc-title sidebar-title">Contents</div>
+        <ol class="toc-list sidebar-list">
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#cost-and-quality-on-hard-tasks">Cost and quality on hard tasks</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#catching-drift-before-it-burns-through-the-budget">Catching drift before it burns through the budget</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#on-demand-consultation-and-periodic-review">On-demand consultation and periodic review</a></li>
+      <li class="toc-item sidebar-item toc-level-3"><a class="sidebar-link" href="#on-demand-consultation">On-demand consultation</a></li>
+      <li class="toc-item sidebar-item toc-level-3"><a class="sidebar-link" href="#periodic-review">Periodic review</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#how-to-turn-on-advisor-mode">How to turn on Advisor Mode</a></li>
+        </ol>
+      </div>
+    </aside>
+  
+          <div class="article-content">
+            
+
+<div class="article-text-content">
+  <h1 class="article-hero">Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost</h1>
+  <dl class="frontmatter">
+    <div><dt>date</dt><dd><time datetime="2026-12-05">2026-12-05</time></dd></div>
+    <div><dt>tags</dt><dd>#tech</dd></div>
+    <div><dt>length</dt><dd>2,226 words · 10 min</dd></div>
+    <div><dt>lang</dt><dd><span aria-current="true">en</span> · <a href="/minimax-code-advisor-mode/zh/" hreflang="zh">zh</a></dd></div>
+  </dl>
+  <div class="article-body"><blockquote>
+<p>Originally published on X: <a href="https://x.com/yujiachen_y/article/2129119869828579500">Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost</a></p>
+</blockquote>
+<p>When a coding agent takes on a real engineering task that runs for hundreds of steps, picking a model is usually a trade-off between cost and quality. Run the whole task on the flagship M4 and you get the most reliable reasoning and the best handling of edge cases, but routine work such as reading files, searching code and running tests still draws on flagship quota. Run it on the lightweight M3.1-Flash and everyday execution is fast and cheap, but if the model misreads your intent early or wanders into a dead end, it rarely notices, and it can spin for hundreds of steps without getting anywhere.</p>
+<p><strong>Advisor Mode in MiniMax Code splits the work between two models, one that executes and one that oversees.</strong> The main model, M3.1-Flash, has all the tools and drives the task from start to finish. The advisor model, M4, has no tools. At key moments it reads the conversation so far and suggests course corrections.</p>
+<p>The side-by-side comparison below shows the effect. With just a few short notes from the advisor, M3.1-Flash comes close to the visual detail of M4 running alone, with only a small increase in usage.</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_1.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_1.jpg" alt="First frame of the comparison video: M3.1 Flash alone (top), M3.1 Flash with M4 as advisor (middle), M4 alone (bottom)" class="article-image" width="1080" height="1536" loading="lazy" />
+</picture>
+</p>
+<p><em>Side-by-side comparison, first frame. <a href="https://db59tg8da7gpi.space.mcode.cn/goldengate_compare_v1_1080x1536.mp4">Watch the video</a></em></p>
+<h2 id="cost-and-quality-on-hard-tasks">Cost and quality on hard tasks</h2>
+<p>To measure what this division of labor actually buys on hard tasks, we first needed a test set that can tell the two model generations apart.</p>
+<p>The problem is that M3.1-Flash already scores well on everyday English coding work and on mainstream public benchmarks, so standard English questions rarely trigger the drift-and-correct loop. Take BrowseComp. On a sample of 211 original English questions, M3.1-Flash alone reaches 74.4%, and Advisor Mode lifts it to 85.0%, while the released M4 scores close to 88% on the full English BrowseComp set. When the questions are not hard enough, the two generations score about the same, and there is little room left for the advisor to show what it adds.</p>
+<p>So we built a harder stress test. We took 96 multi-hop retrieval questions from BrowseComp and translated them into six low-resource languages, including Swahili, Yoruba, Amharic and Burmese. This makes it much harder both to understand each question and to plan the long chain of searches it requires. The chart below compares three configurations tested during development, all on the same model snapshot and software build:</p>
+<ul>
+<li><strong>Success rate nearly matches the flagship.</strong> M3.1-Flash alone solves <strong>33.3%</strong> of the tasks (32/96). With Advisor Mode on, that jumps to <strong>49.5%</strong> (47/95), closing <strong>79%</strong> of the gap to M4 alone (<strong>53.1%</strong>, 51/96). The remaining gap is not statistically significant (p = 0.672).</li>
+<li><strong>Flagship output drops by more than 95%.</strong> Running alone, M4 averages <strong>160</strong> calls and <strong>196K</strong> output tokens per task. In Advisor Mode it is called only <strong>3.6</strong> times per task and writes <strong>8,614</strong> output tokens, a <strong>95.6%</strong> cut in flagship output.</li>
+<li><strong>Lowest cost per solved task.</strong> At public API rates (per million tokens, input / output / cache reads: $0.80 / $3.10 / $0.05 for M4 and $0.15 / $0.60 / $0.015 for M3.1-Flash), Advisor Mode costs only <strong>15%</strong> more per task than M3.1-Flash alone ($1.29 vs. $1.12) and <strong>27%</strong> less than M4 alone ($1.78). Per solved task, it comes to <strong>$2.61</strong>, <strong>22%</strong> below either single-model setup ($3.36 and $3.34).</li>
+</ul>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_2.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_2.jpg" alt="Figure 1: Per-task cost vs. pass rate on the 96-case low-resource BrowseComp stress test at published API pricing" class="article-image" width="1080" height="726" loading="lazy" />
+</picture>
+</p>
+<p><em>Figure 1: Per-task cost vs. pass rate on the 96-case low-resource BrowseComp stress test at published API pricing</em></p>
+<p>We then reran the experiments with the released M4 and MiniMax Code 0.8.2. Both code repair and retrieval show the same pattern.</p>
+<p><strong>Code repair.</strong> On 27 multilingual, repository-level repair tasks built from the public DeepSWE benchmark, M3.1-Flash alone passes 44.4% (12/27). With periodic review on, that rises to 59.3% (16/27), closing 57% of the gap to the released M4 alone (70.4%, 19/27).</p>
+<p><strong>Retrieval in low-resource languages.</strong> On the same 96 stress-test tasks, the released M4 alone now passes 75.6%, up from 53.1% on the earlier snapshot, at $1.36 per task. M3.1-Flash with on-demand consultation gains 11.2 points while generating only 4.9% of the flagship’s output tokens, at $0.65 per task and $1.59 per solved task, the lowest of the three configurations.</p>
+<p>Both results point the same way. Advisor Mode brings a mid-tier model close to flagship quality on hard tasks while keeping costs down. The rest of this post walks through real traces to show how the two models work together and where the approach stops paying off. Full benchmark results and ablation data for M4 and MiniMax Code will appear in the upcoming MiniMax Code technical report.</p>
+<h2 id="catching-drift-before-it-burns-through-the-budget">Catching drift before it burns through the budget</h2>
+<p>When we reviewed the failed M3.1-Flash traces, one pattern stood out. In most of the long tasks it got wrong, the right clue was already in the conversation, pulled in by a search or a file read. The model just stayed locked into the wrong approach, trying one variation after another. A few advisor reviews cost little, and they can save the main model hundreds of later turns spent re-reading its own history.</p>
+<p>Take one multi-hop retrieval task. The question asks for a US state’s state bird, with clues including the year its governor married, the height of a building in the state capital, and the state’s population growth.</p>
+<p>Without Advisor Mode, the main model downloaded a US Census table at step 6, saw that Idaho’s three-year growth was 6.83%, not the 2.1% in the translated question, and hastily ruled out every US state. From there it kept hitting rate limits and failed database queries. It spun for 298 steps, re-read 55.31 million cached tokens, spent $1.17, and finally answered West Bengal.</p>
+<p>With Advisor Mode on, M4 stepped in twice. At step 10 it told the model to check the neighboring states’ data and the building’s year before giving up on a promising lead. At step 20 it cut short a script loop fixated on the 2.1% figure and pointed the model to the governors’ association archives and single-year bulletins instead. The main model changed course and answered correctly at step 27 with the mountain bluebird, Idaho’s state bird. The whole task cost $0.26, 77% less than the solo run.</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_3.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_3.jpg" alt="Figure 2: Single-case step, cache-read, and API cost ledger on case bc[93] without vs. with Advisor Mode" class="article-image" width="1080" height="703" loading="lazy" />
+</picture>
+</p>
+<p><em>Figure 2: Single-case step, cache-read, and API cost ledger on case bc[93] without vs. with Advisor Mode</em></p>
+<p>Across the full rerun, Advisor Mode rescues tasks in three main ways. It catches constraints that were misread early on, pulling the main model back before it drifts too far. It uses data already in the context to rule out wrong assumptions, so overlooked clues finally get used. And it spots edge-case bugs in the code before delivery. The numbers back this up: on the 27 multilingual repair tasks the pass rate rose from 44.4% to 59.3%, and on the retrieval set the main model’s average run dropped from 253 steps to 146.</p>
+<p>A read-only reviewer has its limits, though. Splitting the paired traces by task length and clue density gives a clear picture of where the gains come from:</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_4.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_4.jpg" alt="Figure 3: Pass-rate lift by solo step horizon and the inverted-U gain curve across clue density" class="article-image" width="1080" height="520" loading="lazy" />
+</picture>
+</p>
+<p><em>Figure 3: Pass-rate lift by solo step horizon and the inverted-U gain curve across clue density</em></p>
+<p><strong>When is Advisor Mode worth turning on?</strong></p>
+<ul>
+<li><strong>Big payoff.</strong> Tasks with many constraints, cross-file edits or long debugging chains. On hard tasks where the main model gets stuck and needs <strong>280 or more steps</strong> on its own, the success rate goes from <strong>15.8% to 47.4%</strong>, a threefold increase. On multi-hop verification tasks with <strong>five or six clues</strong>, the net gain peaks at <strong>+27.8 points</strong>.</li>
+<li><strong>Small payoff, and hard limits.</strong> Short tasks that take two or three minutes (on tasks under 120 steps, the success rate only moves from 54.5% to 59.1%). Highly obscure lookups with more than seven rare clues, where the main model cannot even find candidate sources. The advisor has no search tool, so it cannot reason about material that never made it into the context. And large-scale rewrites beyond what the main model can code on its own.</li>
+</ul>
+<h2 id="on-demand-consultation-and-periodic-review">On-demand consultation and periodic review</h2>
+<p>Most multi-model setups put the strong model in charge as a central orchestrator. It breaks the task into subtasks, spins up separate sessions and keeps syncing state, which adds communication overhead and keeps the expensive model busy for most of the task. Advisor Mode keeps a single main loop. The advisor reads one snapshot of the conversation, returns a short note and then exits, so it never takes up the main model’s context window. That leaves one question: when should the advisor step in? MiniMax Code offers two answers.</p>
+<h3 id="on-demand-consultation">On-demand consultation</h3>
+<p>On-demand consultation is the default. The main model gets a parameterless <code>advisor()</code> tool, and the system prompt names four moments to call it: after exploring the task and before starting real work; when debugging keeps hitting a wall; before abandoning a plan to switch approaches; and when the task looks finished and is about to be delivered. If the deliverable is a visual interface such as a web page or a chart, the model must first look at a screenshot of the latest render before calling the advisor.</p>
+<p>In the traces, over 90% of tasks trigger two to four consultations, clustered in the first 10% of the run, where the plan takes shape, and the last 10%, where the work is checked before delivery. Each advisor reply stays under 300 words and follows a fixed structure: a checklist against the original request, concrete commands to run, and the status of earlier suggestions. If a web page or file contains suspicious prompt-injection instructions, the advisor flags that too.</p>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_5.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_5.jpg" alt="Figure 4a: On-demand consultation architecture and empirical call distribution" class="article-image" width="1080" height="1252" loading="lazy" />
+</picture>
+</p>
+<p><em>Figure 4a: On-demand consultation architecture and empirical call distribution</em></p>
+<h3 id="periodic-review">Periodic review</h3>
+<p>On-demand consultation leaves the timing to the main model, and some traps are subtle enough that an overconfident model will follow the wrong path to the end without ever asking for help. That is what periodic review is for. Here the runtime is in control: the <code>advisor()</code> tool is hidden from the main model, and every <code>N</code> steps (<code>10</code> by default, with parallel tool calls in one turn counting as a single step), plus once before the final reply, the system sends the current conversation to the advisor.</p>
+<p>Getting periodic review to improve scores without driving up cost took two engineering changes.</p>
+<ol>
+<li><strong>A separate mid-run prompt, with silence as the default.</strong> The first version reused the acceptance-style prompt from on-demand consultation, which only returns <code>NO_CONCERNS</code> once every requirement is met. Mid-run reviews happen while work is still in progress, so unfinished items are expected, and out of 1,651 reviews only 3 came back with <code>NO_CONCERNS</code>. The advisor would even occasionally mark a half-verified candidate answer as meeting the requirements, nudging the main model to submit too early. With a dedicated mid-run prompt, the advisor returns <code>NO_CONCERNS</code> whenever the direction looks right, and the interface shows just one line, “No issues found”, with a median latency of 16 seconds. The share of <code>NO_CONCERNS</code> replies rose to <strong>23%</strong> on retrieval tasks and <strong>59%</strong> on code tasks. On the same 96 retrieval tasks, passes went from 30 to <strong>43</strong> (p = 0.024), and the cost per solved task fell to <strong>$2.02</strong> at public API rates.</li>
+<li><strong>A 10-step interval that keeps the prefix cache warm.</strong> Intuitively, reviewing every 10 steps should cost three times as much as reviewing every 30. In practice, 10 execution steps usually finish within five minutes, within the model service’s prefix cache window. Measured cache hit rates run from <strong>80% to 91%</strong>, so only the newest 10 steps are billed at full price. Across the full set, an average of 10.2 reviews per task adds up to 169K uncached input tokens, about the same as two on-demand consultations (159K) or 3.5 reviews at a 30-step interval (163K, where the gap is long enough for the cache to expire). The difference is that drift gets caught within 10 steps.</li>
+</ol>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_6.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_6.jpg" alt="Figure 4b: Periodic review architecture and prefix-cache locality" class="article-image" width="1080" height="1252" loading="lazy" />
+</picture>
+</p>
+<p><em>Figure 4b: Periodic review architecture and prefix-cache locality</em></p>
+<h2 id="how-to-turn-on-advisor-mode">How to turn on Advisor Mode</h2>
+<p><strong>Recommended pairing:</strong> M3.1-Flash as the main model and M4 as the advisor. For everyday interactive coding, the default <strong>on-demand consultation</strong> is enough and the least intrusive. For complex cross-file refactors, hard debugging sessions or long unattended runs, switch to <strong>periodic review</strong> with the default 10-step interval.</p>
+<ul>
+<li><strong>MiniMax Code desktop.</strong> Open Settings → General → Ask settings, turn on <strong>Advisor</strong>, and under <strong>Advisor mode</strong> pick either “Main model calls on demand” (on-demand consultation in this post) or “Periodic review” (10-step interval by default). Then open the model menu at the bottom left of the chat input box and choose M4 with your preferred reasoning effort in the <strong>Advisor</strong> row at the bottom.</li>
+</ul>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-advisor-mode/en/image_7.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-advisor-mode/en/image_7.jpg" alt="MiniMax Code desktop settings: the Advisor switch and Advisor mode options" class="article-image" width="1080" height="674" loading="lazy" />
+</picture>
+</p>
+<ul>
+<li><strong>Command line (CLI / TUI).</strong> In an interactive terminal, type <code>/advisor</code> to pick the advisor model and save it as the default for new sessions. For a single run or a script, pass <code>--advisor</code> directly. To use periodic review, set <code>advisor.mode: proactive</code> and <code>advisor.reviewEverySteps: 10</code> in <code>~/.minimax/config.yaml</code>.</li>
+</ul>
+<pre class="hljs"><code><span class="hljs-comment"># Start a session with a main model and an advisor model</span>
+mcode --model minimax/MiniMax-M3.1-Flash --advisor minimax/MiniMax-M4
+</code></pre>
+</div>
+</div>
+ 
+<nav class="post-nav" aria-label="More posts">
+  <a class="post-nav-link post-nav-older" href="/buddhism-wuming/">
+    <span class="post-nav-meta"><span class="post-nav-dir">Older →</span><time datetime="2026-04-24">2026-04-24</time></span>
+    <span class="post-nav-title">Buddhism and Avidyā</span>
+  </a>
+</nav>
+            <section class="citation-section" data-citation-section></section>
+            <section class="comment-section" data-comment-section></section>
+          </div>
+        </div>
+      </main>
+      
+<footer class="site-footer">
+  <div class="footer-paper has-curls">
+    <p class="footer-name" aria-hidden="true"><span>J</span><span>i</span><span>a</span><span>c</span><span>h</span><span>e</span><span>n</span> <span>Y</span><span>u</span></p>
+    <a class="page-curl page-curl-older" href="/buddhism-wuming/" style="--next-age: 0.078" aria-label="Older: Buddhism and Avidyā">
+      <span class="page-curl-under"><i>Older →</i><b>Buddhism and Avidyā</b><small>2026</small></span>
+      <span class="page-curl-flap"></span>
+    </a>
+  </div>
+  <div class="ink-well" data-ink-well>
+    <svg class="ink-well-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><filter id="ink-well-soft"><feGaussianBlur stdDeviation="0.9" /></filter><path filter="url(#ink-well-soft)" d="M0,31 C40,29 70,34 118,32 C170,30 196,24 246,25 C300,26 318,35 372,34 C420,33 452,27 506,26 C566,25 590,18 648,20 C700,22 728,31 786,33 C838,35 874,29 930,27 C986,25 1010,33 1068,32 C1124,31 1150,22 1208,21 C1262,20 1296,28 1348,27 C1390,26 1414,23 1440,24 L1440,80 L0,80 Z" /></svg>
+    <canvas class="ink-well-water" aria-hidden="true"></canvas>
+    <div class="ink-well-inner">
+      <p class="ink-well-invite">I write to meet new friends.</p>
+      <ul class="about-social-list ink-well-links">
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="mailto:yu.jiachen@outlook.com" aria-label="Email"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></span><span class="about-social-link-text sidebar-link-text">Email</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://github.com/yujiachen-y" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></span><span class="about-social-link-text sidebar-link-text">GitHub</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://www.xiaohongshu.com/user/profile/68f9ad5a000000003702ac7c" aria-label="xiaohongshu" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6z" /></svg></span><span class="about-social-link-text sidebar-link-text">xiaohongshu</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="/rss.xml" aria-label="RSS" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" /></svg></span><span class="about-social-link-text sidebar-link-text">RSS</span></a></li>
+      </ul>
+      <p class="ink-well-colophon">
+        <span>16 posts · 27k words · 2018–2026</span>
+        <span>Written in Obsidian, set by <a href="https://github.com/yujiachen-y/gen-blog">gen-blog</a></span>
+        <span>© 2026 Jiachen Yu</span>
+      </p>
+    </div>
+  </div>
+</footer>
+    </div>
+
+    <script id="page-data" type="application/json">
+      {
+  "pageType": "post",
+  "lang": "en",
+  "wordCount": 2226,
+  "langSwitchUrl": "/minimax-code-advisor-mode/zh/",
+  "langSwitcherMode": "toggle",
+  "markdownUrl": "/posts/minimax-code-advisor-mode/post.md",
+  "labels": {
+    "navAbout": "About",
+    "navBlog": "Blog",
+    "filterAll": "All"
+  },
+  "comments": {
+    "appId": "e224d3ce-6f5a-4777-bb80-b7bbf2e78d83",
+    "pageId": "minimax-code-advisor-mode",
+    "pageUrl": "https://www.yujiachen.com/minimax-code-advisor-mode/",
+    "pageTitle": "Advisor Mode in MiniMax Code: Flagship Performance at a Lower Cost"
+  },
+  "searchPlaceholder": {
+    "en": "Search titles and text, e.g. OpenAI, consensus",
+    "zh": "搜标题或正文，比如 OpenAI、事务、无明"
+  }
+}
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
