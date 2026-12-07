@@ -118,6 +118,60 @@ mcode --model minimax/MiniMax-M3.1-Flash --advisor minimax/MiniMax-M4
 ]]></content:encoded>
   </item>
   <item>
+    <title>How we do PR review when MiniMax Code writes most of our PRs</title>
+    <link>https://www.yujiachen.com/minimax-code-pr-review/</link>
+    <guid isPermaLink="true">https://www.yujiachen.com/minimax-code-pr-review/</guid>
+    <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+    <category>Tech</category>
+    <content:encoded><![CDATA[<blockquote>
+<p>Originally published on X: <a href="https://x.com/yujiachen_y/status/2120732437886201880">How we do PR review when MiniMax Code writes most of our PRs</a></p>
+</blockquote>
+<p>As MiniMax Code started writing most of our PRs, we ran into a familiar problem that people stopped reading the diff and just commented “LGTM”.</p>
+<p>Over the past few weeks we settled into three small workflow habits that helped bring our attention back. Sharing them here in case any of them are useful for your team too.</p>
+<h2 id="1-delegate-code-review-to-minimax-code-too">1. Delegate code review to MiniMax Code too</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_1.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_1.png" alt="How we keep our PR review quiet enough to read: match the PR size, double-check blockers, keep verdicts predictable" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>First, we delegated code review to MiniMax Code too. Small changes get one quick pass. Larger or riskier ones split across 5 focused angles:</p>
+<ul>
+<li>behavior.</li>
+<li>contracts.</li>
+<li>security.</li>
+<li>cross-feature impact.</li>
+<li>duplication.</li>
+</ul>
+<p>To keep false alarms down, any blocking finding needs <code>file:line</code> evidence. A small script picks the final status (<code>pass</code>, <code>changes</code>, or <code>needs a person</code>) to replace straightforward human “LGTM”.</p>
+<p>We run the exact same pr-review skill in CI and locally in our agents before opening a PR (actually MRs in our internal GitLab). Running the skill locally provides a quicker feedback loop to agents. It also moves some workload from our CIs (we are also actively optimizing our CIs).</p>
+<h2 id="2-add-a-required-author-quiz">2. Add a required author quiz</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_2.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_2.png" alt="An author quiz on a PR: question 2 of 4, a failure-mode question about what the user sees after three failed retries" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>Even with automated review, human attention still drifts. When an agent writes a 300-line diff in two minutes, it’s surprisingly easy for both the author and the reviewer to miss how an edge case behaves.</p>
+<p>So on larger or risky PRs, MiniMax Code leaves 4 short multiple-choice questions on failure modes and design intent.</p>
+<p>Authors tick their answers right on the PR. It takes less than a minute, and everyone’s head comes back into the code.</p>
+<h2 id="3-measure-the-review-skill-every-week">3. Measure the review skill every week</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_3.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/en/image_3.png" alt="The weekly audit loop: audit recent PRs, trace fix PRs, replay rule edits, update the skill; 93% of replied defect threads fixed or accepted; north star of 0 follow-up fix PRs" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>For a while we tweaked review prompts by gut feel. Recently we started auditing the skill on a regular loop instead.</p>
+<p>In our last 7-day audit across 357 internal PRs, 93% of the defect threads people replied to got fixed or accepted.</p>
+<p>More importantly, follow-up fix PRs (<strong>post-merge PRs fixing bugs that slipped past review</strong>) are the main signal we use to iterate on the review skill. Each week we trace those fix PRs back to what review missed, replay candidate rule edits on real past PRs, and update the skill once a human signs off. Our goal is 0 follow-up fix PRs over time.</p>
+<h2 id="borrow-whatever-is-useful">Borrow whatever is useful</h2>
+<p>This is still very much a work in progress. Static review still misses plenty of UI and environment bugs, and we’re still learning every week.</p>
+<p>We cleaned up the skills (<code>pr-review</code>, <code>pr-quiz</code>, <code>pr-review-tuning</code>, <code>pr-description</code>, <code>pr-review-ci</code>), CI workflows, and weekly audit scripts and put them in our public stack repo under MIT. Feel free to borrow any pieces of it, and would love to hear what works on your team 🤞</p>
+<p><a href="https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen">https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen</a></p>
+]]></content:encoded>
+  </item>
+  <item>
     <title>Buddhism and Avidyā</title>
     <link>https://www.yujiachen.com/buddhism-wuming/</link>
     <guid isPermaLink="true">https://www.yujiachen.com/buddhism-wuming/</guid>

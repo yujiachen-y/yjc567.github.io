@@ -181,6 +181,60 @@ mcode --model minimax/MiniMax-M3.1-Flash --advisor minimax/MiniMax-M4
 ]]></content:encoded>
   </item>
   <item>
+    <title>MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review</title>
+    <link>https://www.yujiachen.com/minimax-code-pr-review/zh/</link>
+    <guid isPermaLink="true">https://www.yujiachen.com/minimax-code-pr-review/zh/</guid>
+    <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
+    <category>Tech</category>
+    <content:encoded><![CDATA[<blockquote>
+<p>英文原文发布于 X：<a href="https://x.com/yujiachen_y/status/2120732437886201880">How we do PR review when MiniMax Code writes most of our PRs</a>。中文版由 AI 翻译。</p>
+</blockquote>
+<p>MiniMax Code 开始写我们大部分 PR 之后，我们遇到了一个老问题：大家不再看 diff，只回一句“LGTM”。</p>
+<p>过去几周，我们慢慢形成了三个小的工作流习惯，把注意力拉了回来。分享出来，也许对你的团队也有用。</p>
+<h2 id="1-把-code-review-也交给-minimax-code">1. 把 code review 也交给 MiniMax Code</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_1.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_1.png" alt="让 PR review 安静到值得一读：按 PR 大小匹配审查力度，复核阻塞性问题，让结论可预测" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>首先，我们把 code review 也交给了 MiniMax Code。小改动只做一轮快速检查。更大或风险更高的改动，拆成 5 个角度分别审：</p>
+<ul>
+<li>行为</li>
+<li>契约（接口约定）</li>
+<li>安全</li>
+<li>跨功能影响</li>
+<li>重复代码</li>
+</ul>
+<p>为了减少误报，任何阻塞性问题都必须附上 <code>file:line</code> 作为证据。最终状态（<code>pass</code>、<code>changes</code> 或 <code>needs a person</code>）由一个小脚本给出，取代人随手回的一句“LGTM”。</p>
+<p>CI 和本地 agent 跑的是同一个 <code>pr-review</code> skill，agent 在开 PR（我们内部 GitLab 里其实叫 MR）之前会先在本地跑一遍。在本地跑，agent 拿到反馈更快，也能分走一部分 CI 的负载（我们也在持续优化 CI）。</p>
+<h2 id="2-加一道必答的作者小测验">2. 加一道必答的作者小测验</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_2.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_2.png" alt="PR 上的作者小测验：第 2 题（共 4 题），问连续重试三次失败后用户会看到什么" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>就算有了自动化 review，人的注意力还是会飘。agent 两分钟就能写出 300 行 diff，边界情况下代码会怎么表现，作者和 reviewer 都很容易漏看。</p>
+<p>所以在更大或风险更高的 PR 上，MiniMax Code 会留下 4 道简短的选择题，问失败模式和设计意图。</p>
+<p>作者直接在 PR 上勾选答案。不到一分钟，大家的注意力就回到了代码上。</p>
+<h2 id="3-每周度量-review-skill">3. 每周度量 review skill</h2>
+<p>
+<picture>
+  <source srcset="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_3.webp" type="image/webp" />
+  <img src="https://www.yujiachen.com/assets/posts/minimax-code-pr-review/zh/image_3.png" alt="每周审计流程：审计近期 PR，追溯 fix PR，重放规则改动，更新 skill；93% 有回复的缺陷讨论串被修复或采纳；目标是 0 个 follow-up fix PR" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>有一阵子，我们凭感觉调 review prompt。最近改成了定期审计这个 skill。</p>
+<p>最近一次 7 天审计覆盖了 357 个内部 PR。有人回复过的缺陷讨论串里，93% 被修复或被采纳。</p>
+<p>更重要的是，follow-up fix PR（<strong>合并后用来修复漏过 review 的 bug 的 PR</strong>）是我们迭代 review skill 的主要信号。每周我们把这些 fix PR 追溯到 review 当时漏掉了什么，在真实的历史 PR 上重放候选的规则改动，经人确认后再更新 skill。我们的目标是让 follow-up fix PR 逐步降到 0。</p>
+<h2 id="觉得有用就拿去">觉得有用就拿去</h2>
+<p>这套做法还远没定型。静态 review 仍会漏掉不少 UI 和环境相关的 bug，我们每周都还在学。</p>
+<p>我们把这些 skill（<code>pr-review</code>、<code>pr-quiz</code>、<code>pr-review-tuning</code>、<code>pr-description</code>、<code>pr-review-ci</code>）、CI 工作流和每周审计脚本整理好，以 MIT 协议放进了公开的 stack 仓库。有用的部分尽管拿去，也很想听听你们团队是怎么做的 🤞</p>
+<p><a href="https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen">https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen</a></p>
+]]></content:encoded>
+  </item>
+  <item>
     <title>佛法与「无明」</title>
     <link>https://www.yujiachen.com/buddhism-wuming/zh/</link>
     <guid isPermaLink="true">https://www.yujiachen.com/buddhism-wuming/zh/</guid>

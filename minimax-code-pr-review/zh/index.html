@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh" data-theme="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script>
+      (function () {
+        var nav = performance.getEntriesByType('navigation')[0];
+        var returning = nav && nav.type === 'back_forward';
+        // Coming back (back/forward) should look exactly as the reader left it.
+        addEventListener('pagereveal', function (event) {
+          var activation = window.navigation && navigation.activation;
+          var traverse = activation ? activation.navigationType === 'traverse' : returning;
+          if (event.viewTransition && traverse) {
+            event.viewTransition.ready.catch(function () {});
+            event.viewTransition.skipTransition();
+          }
+        });
+      })();
+    </script>
+    <title>MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review | Jiachen Yu</title>
+        <meta name="description" content="MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review" />
+    <meta property="og:title" content="MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review | Jiachen Yu" />
+    <meta property="og:description" content="MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://www.yujiachen.com/minimax-code-pr-review/zh/" />
+    <meta name="twitter:card" content="summary" />
+    <link rel="canonical" href="https://www.yujiachen.com/minimax-code-pr-review/zh/" />
+    <link rel="alternate" type="text/markdown" href="https://www.yujiachen.com/posts/minimax-code-pr-review/post.md" />
+    <link rel="alternate" hreflang="en" href="https://www.yujiachen.com/minimax-code-pr-review/" />
+<link rel="alternate" hreflang="zh" href="https://www.yujiachen.com/minimax-code-pr-review/zh/" /> <link rel="alternate" type="application/rss+xml" title="RSS" href="https://www.yujiachen.com/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title="RSS (ZH)" href="https://www.yujiachen.com/rss-zh.xml" /> <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+<link rel="icon" href="/favicon.png" type="image/png" />
+<link rel="icon" href="/favicon.ico" type="image/x-icon" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" /> <link rel="preload" href="/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+ 
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/fonts.css" />
+<link rel="modulepreload" href="/app/age.js" />
+<link rel="modulepreload" href="/app/ask-ai-entry.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-actions.js" />
+<link rel="modulepreload" href="/app/ask-ai-page-config.js" />
+<link rel="modulepreload" href="/app/ask-ai-page.js" />
+<link rel="modulepreload" href="/app/ask-ai-prompt.js" />
+<link rel="modulepreload" href="/app/citation-format.js" />
+<link rel="modulepreload" href="/app/citation.js" />
+<link rel="modulepreload" href="/app/comments.js" />
+<link rel="modulepreload" href="/app/filters.js" />
+<link rel="modulepreload" href="/app/frame.js" />
+<link rel="modulepreload" href="/app/image-preview-modal.js" />
+<link rel="modulepreload" href="/app/image-preview.js" />
+<link rel="modulepreload" href="/app/ink-bleed.js" />
+<link rel="modulepreload" href="/app/ink-well.js" />
+<link rel="modulepreload" href="/app/keys.js" />
+<link rel="modulepreload" href="/app/language.js" />
+<link rel="modulepreload" href="/app/nav-mobile.js" />
+<link rel="modulepreload" href="/app/reading.js" />
+<link rel="modulepreload" href="/app/search.js" />
+<link rel="modulepreload" href="/app/state.js" />
+<link rel="modulepreload" href="/app/status-bar.js" />
+<link rel="modulepreload" href="/app/theme.js" />
+<link rel="modulepreload" href="/app/toc.js" />
+  </head>
+  <body data-page="post"  class="aged" style="--age: 0.009; --paper-age: 0.009">
+    <div id="root">
+      
+<header class="navbar" data-navbar>
+  <div class="nav-inner">
+    <div class="nav-left">
+      <a href="/blog/zh/" class="brand">Jiachen Yu</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a class="nav-link-button" href="/blog/zh/" data-nav="blog">Blog</a>
+        <a class="nav-link-button" href="/about/zh/" data-nav="about">About</a>
+      </nav>
+    </div>
+    <div class="controls">
+      <div class="action-controls">
+        <button class="search-trigger" type="button" data-search-trigger aria-label="Search" aria-haspopup="dialog">
+          <svg class="search-trigger-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m20 20-4.2-4.2" /></svg>
+          <span class="search-trigger-label">Search</span>
+          <kbd class="search-trigger-key" data-search-key>⌘K</kbd>
+        </button>
+        <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+          <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+        </div>
+        <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+          <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+            <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+          </button>
+        </div>
+        <a class="ask-ai-entry" href="/ask-ai/" data-ask-ai-entry aria-label="Open Ask AI">
+          <span class="ask-ai-entry-label">Ask AI</span>
+        </a>
+      </div>
+      <button class="nav-mobile-toggle" type="button" data-nav-mobile-toggle aria-expanded="false" aria-controls="nav-mobile-sheet" aria-label="Open menu">
+        <span class="nav-mobile-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+<aside class="nav-mobile-sheet" id="nav-mobile-sheet" data-nav-mobile-sheet hidden>
+  <a class="nav-mobile-link" href="/blog/zh/" data-nav-mobile="blog">Blog</a>
+  <a class="nav-mobile-link" href="/about/zh/" data-nav-mobile="about">About</a>
+  <a class="nav-mobile-link" href="/ask-ai/" data-nav-mobile="ask-ai">Ask AI</a>
+  <div class="nav-mobile-utilities">
+    <div class="lang-switcher" data-lang-switcher data-lang-switcher-mode="toggle">
+      <button class="lang-toggle" type="button" data-lang-toggle><span data-lang="en">EN</span><span class="lang-toggle-sep" aria-hidden="true">/</span><span data-lang="zh">中文</span></button>
+    </div>
+    <div class="theme-switcher" data-theme-switcher data-theme-state="light">
+      <button class="theme-trigger" type="button" data-theme-trigger aria-label="Theme mode toggle" aria-pressed="false">
+        <span class="theme-trigger-icon">
+            <svg class="theme-icon theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a7.5 7.5 0 0 0 9.8 9.8Z" fill="currentColor" />
+            </svg>
+            <svg class="theme-icon theme-icon-light" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" fill="currentColor" />
+              <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none" />
+            </svg>
+          </span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+      <main class="page-shell article-page">
+        <div class="article-layout has-toc page-shell-content">
+          
+    <aside class="article-toc sidebar-panel" data-toc>
+      <button class="toc-toggle sidebar-toggle" type="button" data-toc-toggle aria-expanded="false">
+        <span class="toc-toggle-label">目录</span>
+        <span class="toc-toggle-icon" aria-hidden="true">⌄</span>
+      </button>
+      <div class="toc-panel sidebar-panel-content" data-toc-panel>
+        <div class="toc-title sidebar-title">目录</div>
+        <ol class="toc-list sidebar-list">
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#1-把-code-review-也交给-minimax-code">1. 把 code review 也交给 MiniMax Code</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#2-加一道必答的作者小测验">2. 加一道必答的作者小测验</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#3-每周度量-review-skill">3. 每周度量 review skill</a></li>
+      <li class="toc-item sidebar-item toc-level-2 toc-top"><a class="sidebar-link" href="#觉得有用就拿去">觉得有用就拿去</a></li>
+        </ol>
+      </div>
+    </aside>
+  
+          <div class="article-content">
+            
+
+<div class="article-text-content">
+  <h1 class="article-hero">MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review</h1>
+  <dl class="frontmatter">
+    <div><dt>date</dt><dd><time datetime="2026-11-12">2026-11-12</time></dd></div>
+    <div><dt>tags</dt><dd>#tech</dd></div>
+    <div><dt>length</dt><dd>695 字 · 2 分钟</dd></div>
+    <div><dt>lang</dt><dd><a href="/minimax-code-pr-review/" hreflang="en">en</a> · <span aria-current="true">zh</span></dd></div>
+  </dl>
+  <div class="article-body"><blockquote>
+<p>英文原文发布于 X：<a href="https://x.com/yujiachen_y/status/2120732437886201880">How we do PR review when MiniMax Code writes most of our PRs</a>。中文版由 AI 翻译。</p>
+</blockquote>
+<p>MiniMax Code 开始写我们大部分 PR 之后，我们遇到了一个老问题：大家不再看 diff，只回一句“LGTM”。</p>
+<p>过去几周，我们慢慢形成了三个小的工作流习惯，把注意力拉了回来。分享出来，也许对你的团队也有用。</p>
+<h2 id="1-把-code-review-也交给-minimax-code">1. 把 code review 也交给 MiniMax Code</h2>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-pr-review/zh/image_1.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-pr-review/zh/image_1.png" alt="让 PR review 安静到值得一读：按 PR 大小匹配审查力度，复核阻塞性问题，让结论可预测" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>首先，我们把 code review 也交给了 MiniMax Code。小改动只做一轮快速检查。更大或风险更高的改动，拆成 5 个角度分别审：</p>
+<ul>
+<li>行为</li>
+<li>契约（接口约定）</li>
+<li>安全</li>
+<li>跨功能影响</li>
+<li>重复代码</li>
+</ul>
+<p>为了减少误报，任何阻塞性问题都必须附上 <code>file:line</code> 作为证据。最终状态（<code>pass</code>、<code>changes</code> 或 <code>needs a person</code>）由一个小脚本给出，取代人随手回的一句“LGTM”。</p>
+<p>CI 和本地 agent 跑的是同一个 <code>pr-review</code> skill，agent 在开 PR（我们内部 GitLab 里其实叫 MR）之前会先在本地跑一遍。在本地跑，agent 拿到反馈更快，也能分走一部分 CI 的负载（我们也在持续优化 CI）。</p>
+<h2 id="2-加一道必答的作者小测验">2. 加一道必答的作者小测验</h2>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-pr-review/zh/image_2.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-pr-review/zh/image_2.png" alt="PR 上的作者小测验：第 2 题（共 4 题），问连续重试三次失败后用户会看到什么" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>就算有了自动化 review，人的注意力还是会飘。agent 两分钟就能写出 300 行 diff，边界情况下代码会怎么表现，作者和 reviewer 都很容易漏看。</p>
+<p>所以在更大或风险更高的 PR 上，MiniMax Code 会留下 4 道简短的选择题，问失败模式和设计意图。</p>
+<p>作者直接在 PR 上勾选答案。不到一分钟，大家的注意力就回到了代码上。</p>
+<h2 id="3-每周度量-review-skill">3. 每周度量 review skill</h2>
+<p>
+<picture>
+  <source srcset="/assets/posts/minimax-code-pr-review/zh/image_3.webp" type="image/webp" />
+  <img src="/assets/posts/minimax-code-pr-review/zh/image_3.png" alt="每周审计流程：审计近期 PR，追溯 fix PR，重放规则改动，更新 skill；93% 有回复的缺陷讨论串被修复或采纳；目标是 0 个 follow-up fix PR" class="article-image" width="1080" height="675" loading="lazy" />
+</picture>
+</p>
+<p>有一阵子，我们凭感觉调 review prompt。最近改成了定期审计这个 skill。</p>
+<p>最近一次 7 天审计覆盖了 357 个内部 PR。有人回复过的缺陷讨论串里，93% 被修复或被采纳。</p>
+<p>更重要的是，follow-up fix PR（<strong>合并后用来修复漏过 review 的 bug 的 PR</strong>）是我们迭代 review skill 的主要信号。每周我们把这些 fix PR 追溯到 review 当时漏掉了什么，在真实的历史 PR 上重放候选的规则改动，经人确认后再更新 skill。我们的目标是让 follow-up fix PR 逐步降到 0。</p>
+<h2 id="觉得有用就拿去">觉得有用就拿去</h2>
+<p>这套做法还远没定型。静态 review 仍会漏掉不少 UI 和环境相关的 bug，我们每周都还在学。</p>
+<p>我们把这些 skill（<code>pr-review</code>、<code>pr-quiz</code>、<code>pr-review-tuning</code>、<code>pr-description</code>、<code>pr-review-ci</code>）、CI 工作流和每周审计脚本整理好，以 MIT 协议放进了公开的 stack 仓库。有用的部分尽管拿去，也很想听听你们团队是怎么做的 🤞</p>
+<p><a href="https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen">https://github.com/MiniMax-AI/mcode-stack/tree/main/stacks/jiachen</a></p>
+</div>
+</div>
+ 
+<nav class="post-nav" aria-label="更多文章">
+  <a class="post-nav-link post-nav-newer" href="/minimax-code-advisor-mode/zh/">
+    <span class="post-nav-meta"><span class="post-nav-dir">← 较新</span><time datetime="2026-12-05">2026-12-05</time></span>
+    <span class="post-nav-title">MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现</span>
+  </a>
+  <a class="post-nav-link post-nav-older" href="/buddhism-wuming/zh/">
+    <span class="post-nav-meta"><span class="post-nav-dir">较早 →</span><time datetime="2026-04-24">2026-04-24</time></span>
+    <span class="post-nav-title">佛法与「无明」</span>
+  </a>
+</nav>
+            <section class="citation-section" data-citation-section></section>
+            <section class="comment-section" data-comment-section></section>
+          </div>
+        </div>
+      </main>
+      
+<footer class="site-footer">
+  <div class="footer-paper has-curls">
+    <p class="footer-name" aria-hidden="true"><span>J</span><span>i</span><span>a</span><span>c</span><span>h</span><span>e</span><span>n</span> <span>Y</span><span>u</span></p>
+    <a class="page-curl page-curl-newer" href="/minimax-code-advisor-mode/zh/" style="--next-age: 0.001" aria-label="较新: MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现">
+      <span class="page-curl-under"><i>← 较新</i><b>MiniMax Code 顾问模式：以更优成本，实现旗舰级性能表现</b><small>2026</small></span>
+      <span class="page-curl-flap"></span>
+    </a>
+    <a class="page-curl page-curl-older" href="/buddhism-wuming/zh/" style="--next-age: 0.078" aria-label="较早: 佛法与「无明」">
+      <span class="page-curl-under"><i>较早 →</i><b>佛法与「无明」</b><small>2026</small></span>
+      <span class="page-curl-flap"></span>
+    </a>
+  </div>
+  <div class="ink-well" data-ink-well>
+    <svg class="ink-well-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true" focusable="false"><filter id="ink-well-soft"><feGaussianBlur stdDeviation="0.9" /></filter><path filter="url(#ink-well-soft)" d="M0,31 C40,29 70,34 118,32 C170,30 196,24 246,25 C300,26 318,35 372,34 C420,33 452,27 506,26 C566,25 590,18 648,20 C700,22 728,31 786,33 C838,35 874,29 930,27 C986,25 1010,33 1068,32 C1124,31 1150,22 1208,21 C1262,20 1296,28 1348,27 C1390,26 1414,23 1440,24 L1440,80 L0,80 Z" /></svg>
+    <canvas class="ink-well-water" aria-hidden="true"></canvas>
+    <div class="ink-well-inner">
+      <p class="ink-well-invite">写博客，是为了遇见新朋友。</p>
+      <ul class="about-social-list ink-well-links">
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="mailto:yu.jiachen@outlook.com" aria-label="Email"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 6-10 7L2 6" /></svg></span><span class="about-social-link-text sidebar-link-text">Email</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://github.com/yujiachen-y" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" /></svg></span><span class="about-social-link-text sidebar-link-text">GitHub</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="https://www.xiaohongshu.com/user/profile/68f9ad5a000000003702ac7c" aria-label="xiaohongshu" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H2z" /><path d="M22 4h-6a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h6z" /></svg></span><span class="about-social-link-text sidebar-link-text">xiaohongshu</span></a></li>
+    <li class="about-social-item sidebar-item"><a class="about-social-link sidebar-link" href="/rss.xml" aria-label="RSS" target="_blank" rel="noopener noreferrer"><span class="about-social-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1.5" fill="currentColor" stroke="none" /></svg></span><span class="about-social-link-text sidebar-link-text">RSS</span></a></li>
+      </ul>
+      <p class="ink-well-colophon">
+        <span>33 篇 · 10.1 万字 · 2018–2026</span>
+        <span>用 Obsidian 写成，由 <a href="https://github.com/yujiachen-y/gen-blog">gen-blog</a> 排印</span>
+        <span>© 2026 Jiachen Yu</span>
+      </p>
+    </div>
+  </div>
+</footer>
+    </div>
+
+    <script id="page-data" type="application/json">
+      {
+  "pageType": "post",
+  "lang": "zh",
+  "wordCount": 695,
+  "langSwitchUrl": "/minimax-code-pr-review/",
+  "langSwitcherMode": "toggle",
+  "markdownUrl": "/posts/minimax-code-pr-review/post.md",
+  "labels": {
+    "navAbout": "About",
+    "navBlog": "Blog",
+    "filterAll": "All"
+  },
+  "comments": {
+    "appId": "e224d3ce-6f5a-4777-bb80-b7bbf2e78d83",
+    "pageId": "minimax-code-pr-review",
+    "pageUrl": "https://www.yujiachen.com/minimax-code-pr-review/zh/",
+    "pageTitle": "MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review"
+  },
+  "searchPlaceholder": {
+    "en": "Search titles and text, e.g. OpenAI, consensus",
+    "zh": "搜标题或正文，比如 OpenAI、事务、无明"
+  }
+}
+    </script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

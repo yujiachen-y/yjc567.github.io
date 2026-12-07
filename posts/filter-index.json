@@ -15,6 +15,21 @@
     "url": "/minimax-code-advisor-mode/"
   },
   {
+    "translationKey": "minimax-code-pr-review",
+    "lang": "en",
+    "title": "How we do PR review when MiniMax Code writes most of our PRs",
+    "date": "2026-11-12",
+    "shortDate": "11-12",
+    "year": "2026",
+    "categories": [
+      "Tech"
+    ],
+    "categoryColorIndex": 1,
+    "wordCount": 468,
+    "coverImage": null,
+    "url": "/minimax-code-pr-review/"
+  },
+  {
     "translationKey": "buddhism-wuming",
     "lang": "en",
     "title": "Buddhism and Avidyā",
@@ -253,6 +268,21 @@
     "wordCount": 3386,
     "coverImage": null,
     "url": "/minimax-code-advisor-mode/zh/"
+  },
+  {
+    "translationKey": "minimax-code-pr-review",
+    "lang": "zh",
+    "title": "MiniMax Code 写了大部分 PR 之后，我们怎么做 PR review",
+    "date": "2026-11-12",
+    "shortDate": "11-12",
+    "year": "2026",
+    "categories": [
+      "Tech"
+    ],
+    "categoryColorIndex": 1,
+    "wordCount": 695,
+    "coverImage": null,
+    "url": "/minimax-code-pr-review/zh/"
   },
   {
     "translationKey": "buddhism-wuming",

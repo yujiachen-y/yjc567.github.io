@@ -21,6 +21,6 @@ BibTeX:
   year = {2026},
   publisher = {Jiachen Yu},
   url = {https://www.yujiachen.com/about/},
-  urldate = {2026-12-06},
+  urldate = {2026-12-07},
 }
 ```
